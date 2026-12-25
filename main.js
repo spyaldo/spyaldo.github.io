@@ -2,7 +2,7 @@
 const root=document.documentElement, chapters=[...document.querySelectorAll('.chapter')], track=document.querySelector('#scroll-track'), links=[...document.querySelectorAll('nav a,.rail a')],progress=document.querySelector('#progress'),box=document.querySelector('#player-box');
 const art=chapters.map(c=>c.querySelector('.art img')), elements=chapters.map(c=>[...c.querySelectorAll('.content,.network-header,.network-panel,.broadcast-inner,.scene-bottom,.vertical-type')]), socials=[...document.querySelectorAll('#socials a')],n=chapters.length,ids=chapters.map(c=>c.id),titles=['OPENING','NETWORK','THE WORLD','BROADCAST'];
 const cut=document.querySelector('#cinematic-cut'),shutterA=cut.querySelector('.cut-a'),shutterB=cut.querySelector('.cut-b'),cutMark=cut.querySelector('.cut-mark'),cutTitle=document.querySelector('#cut-title'),cutCount=document.querySelector('#cut-count'),bars=[...document.querySelectorAll('#film-bars i')];
-const motion=matchMedia('(min-width: 768px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)');
+const motion={matches:true}; // The requested cinematic sequence is always enabled.
 const clamp=(v,min=0,max=1)=>Math.max(min,Math.min(max,v)),ease=v=>{v=clamp(v);return v*v*(3-2*v)};
 let pinned=false,current=-1,frame=0,step=1,trackTop=0,scrollMax=1,pos=0,target=0,clock=0,iframe=null,cutIndex=-1;
 function loadPlayer(){if(iframe)return;iframe=document.createElement('iframe');iframe.title='SPYALDO — Official Twitch Live Player';iframe.src='https://player.twitch.tv/?channel=spyaldo&parent=spyaldo.github.io&autoplay=false';iframe.allowFullscreen=true;iframe.setAttribute('allow','fullscreen; picture-in-picture; encrypted-media');iframe.setAttribute('referrerpolicy','strict-origin-when-cross-origin');box.append(iframe)}

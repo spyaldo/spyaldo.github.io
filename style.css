@@ -9,7 +9,7 @@
 @supports(animation-timeline:view()){.opening .art,.world .art,.broadcast .art{animation:drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%}.chapter .content{animation:arrive linear both;animation-timeline:view();animation-range:entry 0% cover 43%}.network-art{animation:network-reveal linear both;animation-timeline:view();animation-range:entry 0% cover 42%}@keyframes drift{from{transform:translate3d(0,-2%,0) scale(1.05)}to{transform:translate3d(0,3%,0) scale(1.11)}}@keyframes arrive{from{opacity:.15;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}@keyframes network-reveal{from{opacity:.4;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}}
 @media(max-width:900px){.header{padding:0 22px}.header nav{gap:16px}.header nav a{font-size:10px}.header-live{display:none}.content{width:85vw}.socials{grid-template-columns:repeat(2,minmax(0,1fr))}.social{min-height:90px}.network{min-height:max(880px,100svh)}.network-art img{object-fit:cover;object-position:center 25%;height:72%}.network-panel{bottom:62px}.network h2{font-size:clamp(48px,9vw,90px)}.network-header{padding-top:91px}.social strong{font-size:32px}.broadcast-inner{width:88vw}.rail{right:4px}}
 @media(max-width:540px){:root{--header:73px}.header{height:auto;min-height:73px;display:grid;grid-template-columns:1fr;justify-items:center;gap:0;padding:7px 8px 12px;background:#08070ef4}.mark svg{width:29px}.mark{font-size:15px}.mark small{display:none}.header nav{gap:16px}.header nav a{font-size:9px;padding:7px 0;letter-spacing:.045em}.chapter{min-height:100svh}.art img{object-position:65% center}.shade{background:linear-gradient(0deg,#08070e 0%,#08070ed7 26%,#08070e32 68%,#08070e0d),linear-gradient(90deg,#08070e5e,transparent)}.opening,.world{align-items:end}.content{width:84vw;padding:110px 0 102px}.opening h1{font-size:clamp(87px,21vw,126px)}.world h2{font-size:clamp(72px,17vw,109px)}.desc{font-size:14px}.vertical-type,.rail{display:none}.crop-frame{inset:87px 15px 50px}.scene-bottom{left:8vw;right:8vw;font-size:8px;letter-spacing:.06em}.network{min-height:880px}.network-header{padding-top:97px}.network-art img{height:66%;object-fit:cover;object-position:center}.network-shade{background:linear-gradient(0deg,#08070e 0%,#08070e 35%,transparent 60%)}.network-panel{width:90vw;padding:11px;bottom:66px}.network-label{font-size:8px;gap:8px}.network-label span:nth-child(2){text-align:right}.social{padding:10px 7px;gap:7px;min-height:94px}.platform-icon{width:28px;min-width:28px;height:28px}.platform-icon svg{width:16px}.social strong{font-size:clamp(19px,6vw,29px)}.social small,.social em{font-size:8px}.broadcast-inner{width:92vw;padding-top:120px;padding-bottom:100px}.broadcast-head{display:block}.broadcast h2{font-size:60px}.broadcast-head .subtle{margin:12px 0 0;font-size:9px}.broadcast{min-height:760px}.player-shell{padding:3px}.player-box{min-height:300px}.broadcast-note{font-size:11px}.player-label{font-size:8px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* Approved brand artwork and lightweight full-screen cinematic scene engine. */
 .mark img{height:60px;width:56px;object-fit:contain;display:block}
 .opening .art img{object-position:center 48%}
@@ -19,7 +19,7 @@
 .broadcast .art img{object-position:center center;opacity:.34}
 .network-header{text-shadow:0 3px 22px #08070e}
 .network-panel{box-shadow:0 16px 45px #040306aa;border-top:1px solid #a28abf}
-@media(min-width:768px) and (min-height:650px) and (prefers-reduced-motion:no-preference){
+@media(min-width:0px){
  html.cinema{scroll-behavior:auto;overflow-x:clip}
  html.cinema #scroll-track{height:calc(100vh + var(--scroll-distance,300vh));height:calc(100dvh + var(--scroll-distance,300vh));position:relative}
  html.cinema #stage{position:sticky;top:0;width:100%;height:100vh;height:100dvh;overflow:hidden;isolation:isolate;background:#08070e}
@@ -50,7 +50,7 @@
 html.cinema body{overflow-x:clip;overflow-y:visible}
 /* AFTER DARK: a scroll-directed film sequence, not a dissolve between pages. */
 .cinematic-cut,.film-bars,.weather-sheet{display:none}
-@media(min-width:768px) and (min-height:650px) and (prefers-reduced-motion:no-preference){
+@media(min-width:0px){
   html.cinema #stage{perspective:1200px}
   html.cinema .chapter{will-change:auto}
   html.cinema .chapter .art,html.cinema .chapter .art img{will-change:transform}
@@ -86,8 +86,89 @@ html.cinema body{overflow-x:clip;overflow-y:visible}
   html.cinema .network-header{padding-top:clamp(89px,11vh,115px);text-shadow:0 2px 30px #08070e}
   html.cinema .network h2{font-size:clamp(54px,6.6vw,102px)}
 }
-@media(min-width:768px) and (max-height:770px) and (prefers-reduced-motion:no-preference){
+@media(min-width:768px) and (max-height:770px){
  html.cinema .network-panel{top:57%;padding:13px}.network .social strong{font-size:clamp(24px,3vw,39px)}
  html.cinema .network .social{min-height:85px;padding:10px}
  html.cinema .network .platform-icon{width:35px;min-width:35px;height:35px}.network .platform-icon svg{width:20px}
+}
+/* The scene system is unconditional; compact layouts adapt rather than falling back to ordinary pages. */
+html.cinema #stage{height:100vh;height:100dvh}
+html.cinema #scroll-track{height:calc(100vh + var(--scroll-distance,300vh));height:calc(100dvh + var(--scroll-distance,300vh))}
+@media(max-width:767px){
+ html.cinema .mark img{width:36px;height:36px}
+ html.cinema .header{min-height:70px}
+ html.cinema .chapter{height:100%;min-height:0}
+ html.cinema .opening,html.cinema .world{align-items:end}
+ html.cinema .opening .content,html.cinema .world .content{width:86vw;padding:92px 0 clamp(48px,10vh,90px)}
+ html.cinema .opening .art img,html.cinema .world .art img{object-position:66% center}
+ html.cinema .opening h1{font-size:clamp(64px,19.5vw,140px)}
+ html.cinema .world h2{font-size:clamp(58px,16vw,122px)}
+ html.cinema .opening .subhead{font-size:10px;line-height:1.55}
+ html.cinema .network-header{padding-top:clamp(83px,12vh,115px)}
+ html.cinema .network h2{font-size:clamp(42px,9vw,65px)}
+ html.cinema .network-panel{width:92vw;left:50%;top:58%;bottom:auto;padding:13px 10px 8px}
+ html.cinema .network .socials{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ html.cinema .network .social{min-height:clamp(78px,11vh,125px);padding:9px 7px;gap:7px}
+ html.cinema .network .platform-icon{min-width:28px;width:28px;height:28px}
+ html.cinema .network .platform-icon svg{width:16px}
+ html.cinema .network .social strong{font-size:clamp(19px,5.9vw,32px)}
+ html.cinema .network .social small,html.cinema .network .social em{font-size:8px}
+ html.cinema .network-label{font-size:8px}
+ html.cinema .broadcast-inner{width:94vw;padding:90px 0 46px}
+ html.cinema .broadcast h2{font-size:clamp(43px,10vw,70px)}
+ html.cinema .broadcast .subtle{font-size:9px;padding:8px 10px}
+ html.cinema .broadcast .player-box{min-height:300px}
+ html.cinema .broadcast .player-shell{padding:3px}
+ html.cinema .broadcast .player-label{height:26px;font-size:8px}
+ html.cinema .broadcast-note{font-size:10px}
+ html.cinema .scene-bottom{left:7vw;right:7vw;bottom:16px}
+ html.cinema .film-bars i{height:6vh}
+ html.cinema .cut-mark strong{font-size:clamp(48px,13vw,110px)}
+ html.cinema .cut-mark span{font-size:8px}
+}
+@media(max-height:649px){
+ html.cinema .header{height:56px}
+ html.cinema .mark img{width:44px;height:45px}
+ html.cinema .content{padding:67px 0 48px}
+ html.cinema .opening h1{font-size:clamp(78px,16vh,173px)}
+ html.cinema .world h2{font-size:clamp(72px,15vh,155px)}
+ html.cinema .content .desc{margin:9px 0;font-size:13px;line-height:1.4}
+ html.cinema .content .subhead{margin-bottom:9px}
+ html.cinema .content .action{padding:10px 12px;margin-top:8px;font-size:10px}
+ html.cinema .genres{margin:7px 0 2px}
+ html.cinema .genres span{padding:5px 7px;font-size:9px}
+ html.cinema .crop-frame{inset:63px 3.9vw 35px}
+ html.cinema .network-header{padding-top:67px}
+ html.cinema .network h2{font-size:clamp(36px,8.5vh,68px);margin:7px 0 4px}
+ html.cinema .network-header p{font-size:9px}
+ html.cinema .network-panel{top:58%;padding:10px 10px 6px}
+ html.cinema .network .social{min-height:clamp(58px,13vh,86px);padding:7px}
+ html.cinema .network .social strong{font-size:clamp(19px,5vh,33px)}
+ html.cinema .network .social small,html.cinema .network .social em{font-size:8px}
+ html.cinema .network-label{margin-bottom:6px}
+ html.cinema .copy{padding:7px 6px 2px}
+ html.cinema .broadcast-inner{width:min(88vw,calc((100vh - 154px)*16/9 + 14px),1160px);padding:65px 0 30px}
+ html.cinema .broadcast h2{font-size:clamp(31px,6.5vh,50px)}
+ html.cinema .player-label{height:22px;font-size:8px}
+ html.cinema .broadcast .player-box{min-height:260px}
+ html.cinema .broadcast-note{font-size:10px;margin-top:5px}
+ html.cinema .scene-bottom{bottom:9px;font-size:8px}
+}
+@media(max-width:767px) and (max-height:649px){
+ html.cinema .header{height:auto;min-height:62px}
+ html.cinema .mark img{height:29px;width:29px}
+ html.cinema .opening h1{font-size:clamp(60px,18vw,99px)}
+ html.cinema .world h2{font-size:clamp(52px,15vw,88px)}
+ html.cinema .opening .content,html.cinema .world .content{padding:82px 0 48px}
+ html.cinema .network-header{padding-top:77px}
+ html.cinema .network-panel{top:59%;width:94vw}
+ html.cinema .network-label span:nth-child(2){display:none}
+ html.cinema .network .social strong{font-size:clamp(18px,5.5vw,28px)}
+ html.cinema .broadcast-inner{width:94vw;padding:80px 0 45px}
+ html.cinema .broadcast .player-box{min-height:245px}
+ html.cinema .broadcast-head .subtle{padding:6px 8px;margin-top:5px}
+}
+@media(prefers-reduced-motion:reduce){
+ html.cinema .chapter.active .art{animation:none!important}
+ html.cinema .weather-sheet{animation:none!important}
 }
