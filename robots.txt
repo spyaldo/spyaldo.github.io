@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://spyaldo.github.io/sitemap.xml
