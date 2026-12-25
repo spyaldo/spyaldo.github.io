@@ -48,3 +48,46 @@
 .opening .art img{filter:grayscale(.83) sepia(.12) hue-rotate(230deg) saturate(.8)}
 .world .art img,.network .art img,.broadcast .art img{filter:saturate(.72)}
 html.cinema body{overflow-x:clip;overflow-y:visible}
+/* AFTER DARK: a scroll-directed film sequence, not a dissolve between pages. */
+.cinematic-cut,.film-bars,.weather-sheet{display:none}
+@media(min-width:768px) and (min-height:650px) and (prefers-reduced-motion:no-preference){
+  html.cinema #stage{perspective:1200px}
+  html.cinema .chapter{will-change:auto}
+  html.cinema .chapter .art,html.cinema .chapter .art img{will-change:transform}
+  html.cinema .chapter.active .art{animation:breath 12s ease-in-out infinite alternate!important}
+  @keyframes breath{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-7px,4px,0) scale(1.035)}}
+  html.cinema .opening .art{transform-origin:72% 43%}
+  html.cinema .world .art{transform-origin:70% 45%}
+  html.cinema .weather-sheet{display:block;position:absolute;z-index:-1;inset:-160px -80px;pointer-events:none;opacity:.33;background-image:repeating-linear-gradient(105deg,transparent 0,transparent 37px,#bbacd31e 38px,#bbacd329 39px,transparent 40px,transparent 93px),repeating-linear-gradient(105deg,transparent 0,transparent 122px,#bba6ce27 124px,transparent 125px,transparent 178px);background-size:540px 480px,700px 680px;animation:rainfall 1.25s linear infinite;visibility:hidden}
+  html.cinema .opening.active .weather-sheet{visibility:visible}
+  @keyframes rainfall{to{transform:translate3d(-52px,120px,0)}}
+  html.cinema .cinematic-cut{display:block;visibility:hidden;position:absolute;inset:0;z-index:20;pointer-events:none;overflow:hidden}
+  html.cinema .cut-panel{position:absolute;top:-4%;bottom:-4%;width:60%;will-change:transform;background:linear-gradient(150deg,#0a0810 0%,#15101d 57%,#07060c 100%);border:1px solid #78638a44}
+  html.cinema .cut-panel::before{content:"";position:absolute;inset:3%;border:1px solid #8f7ea32b;pointer-events:none}
+  html.cinema .cut-a{left:-3%;clip-path:polygon(0 0,100% 0,78% 100%,0 100%);transform:translate3d(-110%,0,0)}
+  html.cinema .cut-b{right:-3%;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%);transform:translate3d(110%,0,0);background:linear-gradient(36deg,#08070c,#160f20)}
+  html.cinema .cinematic-cut[data-mode=vertical] .cut-panel{left:-3%;right:-3%;width:auto;height:60%;bottom:auto}
+  html.cinema .cinematic-cut[data-mode=vertical] .cut-a{top:-4%;clip-path:polygon(0 0,100% 0,100% 78%,0 100%)}
+  html.cinema .cinematic-cut[data-mode=vertical] .cut-b{top:auto;bottom:-4%;clip-path:polygon(0 22%,100% 0,100% 100%,0 100%)}
+  html.cinema .cut-mark{position:absolute;top:50%;left:50%;transform:translate3d(-50%,-50%,0);text-align:center;display:grid;justify-items:center;gap:10px;opacity:0;color:#ded5e8;font-family:Mono;letter-spacing:.24em;white-space:nowrap;z-index:2}
+  html.cinema .cut-mark strong{display:block;font:clamp(60px,11vw,170px)/.86 Display;letter-spacing:.045em;color:#d0c0e8}
+  html.cinema .cut-mark span{font:10px Mono;letter-spacing:.22em;color:#9f8cb4}
+  html.cinema .cut-mark i{height:1px;width:55px;background:#8f76b0}
+  html.cinema .film-bars{display:block;position:absolute;inset:0;z-index:15;pointer-events:none;overflow:hidden}
+  html.cinema .film-bars i{position:absolute;left:0;right:0;height:10vh;background:#08070e;transform:translate3d(0,-100%,0);will-change:transform}
+  html.cinema .film-bars i:first-child{top:0;border-bottom:1px solid #b6a3d324}
+  html.cinema .film-bars i:last-child{bottom:0;transform:translate3d(0,100%,0);border-top:1px solid #b6a3d324}
+  html.cinema .network-panel{width:min(70vw,1080px);left:43%;top:53%;bottom:auto;transform:translate3d(-50%,-50%,0);background:#0a0712b8;padding:22px 22px 12px;box-shadow:0 18px 80px #060509ae}
+  html.cinema .network .socials{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  html.cinema .network .social{min-height:clamp(92px,13vh,144px);padding:16px 19px}
+  html.cinema .network .platform-icon{width:48px;min-width:48px;height:48px}.network .platform-icon svg{width:26px}
+  html.cinema .network .social strong{font-size:clamp(29px,3.4vw,54px)}
+  html.cinema .network .social small,.network .social em{font-size:11px}
+  html.cinema .network-header{padding-top:clamp(89px,11vh,115px);text-shadow:0 2px 30px #08070e}
+  html.cinema .network h2{font-size:clamp(54px,6.6vw,102px)}
+}
+@media(min-width:768px) and (max-height:770px) and (prefers-reduced-motion:no-preference){
+ html.cinema .network-panel{top:57%;padding:13px}.network .social strong{font-size:clamp(24px,3vw,39px)}
+ html.cinema .network .social{min-height:85px;padding:10px}
+ html.cinema .network .platform-icon{width:35px;min-width:35px;height:35px}.network .platform-icon svg{width:20px}
+}
