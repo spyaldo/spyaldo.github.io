@@ -4,12 +4,22 @@
 <meta name="description" content="SPYALDO — enter the shadows. Variety streams, social links, and live broadcasts.">
 <meta property="og:title" content="SPYALDO — After Dark"><meta property="og:type" content="website"><meta property="og:url" content="https://spyaldo.github.io/">
 <link rel="canonical" href="https://spyaldo.github.io/"><link rel="icon" href="assets/logo.webp" type="image/webp"><link rel="preload" href="assets/rain.webp" as="image"><link rel="preload" href="assets/display.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=6"><title>SPYALDO — After Dark</title></head>
+<link rel="stylesheet" href="style.css?v=6"><title>SPYALDO — After Dark</title><style>
+/* Always-available support link; compact on phones, no additional animation workload. */
+.header-actions{display:flex;align-items:center;gap:9px;flex-shrink:0}
+.header-support{display:flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:9px 12px;white-space:nowrap;font:11px Mono;letter-spacing:1px;color:#eadff7;border:1px solid #8a73a9;background:linear-gradient(135deg,#281c37,#100d17);transition:background .18s,border-color .18s,color .18s}
+.header-support svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round}
+.header-support b{color:#b6a2d1;font-weight:400}
+.header-support:hover,.header-support:focus-visible{background:#36244a;border-color:#d3b8ed;color:#fff}
+@media(min-width:901px) and (max-width:1150px){.header nav{gap:22px}.header{gap:12px}}
+@media(max-width:767px){.header-support{font-size:10px;gap:5px;padding:7px 9px;letter-spacing:.5px}}
+@media(max-width:540px){.header{grid-template-columns:1fr auto;justify-items:stretch;padding-left:14px;padding-right:14px}.header .mark{grid-column:1;grid-row:1;justify-self:start}.header nav{grid-column:1/-1;grid-row:2;justify-self:center}.header-actions{grid-column:2;grid-row:1;justify-self:end}.header-support{min-height:32px}.header-support svg{width:14px;height:14px}}
+</style></head>
 <body>
 <a class="skip" href="#broadcast">Skip to broadcast</a>
 <header class="header"><a class="mark" href="#opening" aria-label="SPYALDO home"><img src="assets/logo.webp" alt="SPYALDO" width="56" height="62"></a>
 <nav aria-label="Chapters"><a href="#opening" aria-current="location">Opening</a><a href="#network">Network</a><a href="#world">The World</a><a href="#broadcast">Broadcast</a></nav>
-<a class="header-live" href="#broadcast"><span></span> WATCH <b>↗</b></a></header>
+<div class="header-actions"><a class="header-support" href="https://creators.sa/spy" target="_blank" rel="noopener noreferrer" aria-label="Support SPYALDO on Creators (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.8 13a4.8 4.8 0 0 1 6.8-6.8l.4.4.4-.4a4.8 4.8 0 0 1 6.8 6.8L12 20.3Z"/></svg><span>SUPPORT</span><b aria-hidden="true">↗</b></a><a class="header-live" href="#broadcast"><span></span> WATCH <b>↗</b></a></div></header>
 <div id="scroll-track"><main id="stage">
 <section id="opening" class="chapter opening" aria-labelledby="opening-title">
 <div class="art"><img src="assets/rain.webp" alt="" width="1600" height="900" fetchpriority="high"></div><div class="shade"></div><div class="weather-sheet" aria-hidden="true"></div><div class="crop-frame" aria-hidden="true"></div>
