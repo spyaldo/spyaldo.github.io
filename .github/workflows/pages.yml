@@ -1,0 +1,40 @@
+name: Publish SPYALDO
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Build static site
+        run: |
+          mkdir -p _site/assets
+          cp index.html style.css main.js robots.txt sitemap.xml _site/
+          for file in assets/*.b64; do
+            base64 --decode "$file" > "_site/assets/$(basename "$file" .b64)"
+          done
+          cp assets/OFL-*.txt _site/assets/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
