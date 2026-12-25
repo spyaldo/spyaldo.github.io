@@ -19,11 +19,11 @@ jobs:
       - name: Build static site
         run: |
           mkdir -p _site/assets
-          cp index.html style.css main.js robots.txt sitemap.xml _site/
-          for file in assets/*.b64; do
-            base64 --decode "$file" > "_site/assets/$(basename "$file" .b64)"
+          cp index.html style.css main.js content.json robots.txt sitemap.xml _site/
+          cp assets/*.svg assets/OFL-*.txt _site/assets/
+          for font in display mono body; do
+            base64 --decode "assets/$font.ttf.b64" > "_site/assets/$font.ttf"
           done
-          cp assets/OFL-*.txt _site/assets/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v4
         with:
