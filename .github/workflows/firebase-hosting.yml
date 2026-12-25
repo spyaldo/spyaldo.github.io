@@ -1,0 +1,71 @@
+name: Deploy SPYALDO to Firebase Hosting
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'style.css'
+      - 'main.js'
+      - 'content.json'
+      - 'robots.txt'
+      - 'sitemap.xml'
+      - 'assets/**'
+      - '.github/workflows/firebase-hosting.yml'
+  workflow_dispatch:
+concurrency:
+  group: spyaldo-firebase-hosting-live
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  deploy:
+    if: github.repository == 'spyaldo/spyaldo.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check out site
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Build exact Firebase site
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p public/assets
+          cp index.html style.css main.js content.json robots.txt sitemap.xml public/
+          for f in assets/*.b64; do base64 --decode "$f" > "public/assets/$(basename "$f" .b64)"; done
+          cp assets/OFL-*.txt public/assets/
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("public/main.js")
+          s=p.read_text()
+          old="parent=spyaldo.github.io&autoplay=false"
+          new="parent=spyaldo.github.io&parent=spyaldo.web.app&autoplay=false"
+          if old in s: p.write_text(s.replace(old,new))
+          elif new not in s: raise SystemExit("Unexpected Twitch embed; refusing to publish")
+          for name in ("index.html","robots.txt","sitemap.xml"):
+              p=Path("public")/name
+              p.write_text(p.read_text().replace("https://spyaldo.github.io/", "https://spyaldo.web.app/"))
+          assert Path("public/index.html").is_file() and Path("public/assets/logo.webp").stat().st_size > 0
+          PY
+          cat > firebase.json <<'JSON'
+          {"hosting":{"site":"spyaldo","public":"public","ignore":["firebase.json","**/.*","**/node_modules/**"],"headers":[{"source":"**/*.html","headers":[{"key":"Cache-Control","value":"no-cache"}]},{"source":"**/*.json","headers":[{"key":"Cache-Control","value":"no-cache"}]}]}}
+          JSON
+      - name: Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+      - name: Install Firebase CLI
+        run: npm install --global firebase-tools@16.0.1
+      - name: Authenticate to Google with short-lived identity
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
+        with:
+          project_id: spyaldo-site
+          workload_identity_provider: projects/165787755171/locations/global/workloadIdentityPools/spyaldo-gh-hosting/providers/github-main
+          service_account: spyaldo-hosting-ci@spyaldo-site.iam.gserviceaccount.com
+          create_credentials_file: true
+      - name: Publish current version
+        run: firebase deploy --only hosting --project spyaldo-site --non-interactive
